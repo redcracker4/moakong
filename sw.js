@@ -1,5 +1,5 @@
-const CACHE = 'moakong-pwa-cab1248549ef';
-const SHELL = ['./','./index.html','./manifest.webmanifest','./offline.js','./sw.js','./assets.json','./icons/icon-192.png','./icons/icon-512.png','./사전_버전2.css','./사전_버전2.js'];
+const CACHE = 'moakong-pwa-duplicates-v1';
+const SHELL = ['./duplicate-words.js','./','./index.html','./manifest.webmanifest','./offline.js','./sw.js','./assets.json','./icons/icon-192.png','./icons/icon-512.png','./사전_버전2.css','./사전_버전2.js'];
 const assetURL = p => new URL(p.split('/').map(encodeURIComponent).join('/'), self.registration.scope).href;
 const readList = async cache => {
   const response=await cache.match(assetURL('assets.json'));
