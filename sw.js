@@ -1,4 +1,4 @@
-const CACHE = 'moakong-pwa-duplicates-v1';
+const CACHE = 'moakong-pwa-duplicates-v2';
 const SHELL = ['./duplicate-words.js','./','./index.html','./manifest.webmanifest','./offline.js','./sw.js','./assets.json','./icons/icon-192.png','./icons/icon-512.png','./사전_버전2.css','./사전_버전2.js'];
 const assetURL = p => new URL(p.split('/').map(encodeURIComponent).join('/'), self.registration.scope).href;
 const readList = async cache => {
@@ -7,7 +7,7 @@ const readList = async cache => {
   return response.json();
 };
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL.map(url=>new Request(url,{cache: String.fromCharCode(114,101,108,111,97,100)})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('moakong-pwa-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
